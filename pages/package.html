@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Packages</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/package.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/dj-mixer.png">
+
+    <style>
+       
+
+        /* =========================
+           SECTION
+        ========================= */
+        .packages-section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .mini-title {
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .section-title h2 span {
+            color: var(--primary);
+        }
+
+        /* =========================
+           PACKAGE CARD
+        ========================= */
+        .premium-package-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .package-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .package-price {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .package-price span {
+            font-size: 14px;
+            color: gray;
+        }
+
+        .package-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .package-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-features i {
+            color: var(--primary);
+        }
+
+        .package-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .package-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        /* Popular badge */
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 20px;
+        }
+
+        /* =========================
+           TOGGLE BUTTON
+        ========================= */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+ <!-- ==================================
+     CUSTOM NAVBAR
+================================== -->
+
+<nav class="navbar navbar-expand-lg  sticky-top custom-navbar">
+
+    <div class="container">
+
+        <!-- LOGO -->
+
+        <a class="navbar-brand logo-text" href="#">
+            <span>🎧</span> BeatWave
+        </a>
+
+        <!-- MOBILE TOGGLER -->
+
+        <button class="navbar-toggler custom-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- NAVBAR MENU -->
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <!-- MENU -->
+
+            <ul class="navbar-nav mx-auto align-items-lg-center">
+
+                <!-- HOME DROPDOWN -->
+
+                <!-- HOME SIMPLE LINK -->
+
+<li class="nav-item">
+
+    <a class="nav-link" href="index.html">
+
+        <i class="fa-solid fa-house me-2"></i>
+        Home
+
+    </a>
+
+</li>
+
+                   
+
+                
+
+                <!-- DJs -->
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="about.html">
+
+                        <i class="fa-solid fa-headphones me-2"></i>
+                        DJs
+
+                    </a>
+
+                </li>
+
+                <!-- PACKAGES -->
+
+                <li class="nav-item">
+
+                    <a class="nav-link active" href="package.html">
+
+                        <i class="fa-solid fa-box-open me-2"></i>
+                        Packages
+
+                    </a>
+
+                </li>
+
+                <!-- VENUES -->
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="blog.html">
+
+                        <i class="fa-solid fa-hotel me-2"></i>
+                        Blog
+
+                    </a>
+
+                </li>
+
+                <!-- BOOKING -->
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#booking">
+
+                        <i class="fa-solid fa-calendar-check me-2"></i>
+                        Booking
+
+                    </a>
+
+                </li>
+                 <li class="nav-item">
+
+                    <a class="nav-link" href="contact.html">
+                        <i class="fa-solid fa-address-book"></i>
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <!-- RIGHT BUTTONS -->
+
+            <div class="top-buttons d-flex align-items-center gap-3">
+<!-- RTL BUTTON -->
+
+<button class="toggle-btn rtl-btn">
+
+    <i class="fa-solid fa-language"></i>
+
+</button>
+
+<!-- DARK MODE BUTTON -->
+
+<button class="toggle-btn theme-btn">
+
+    <i class="fa-solid fa-moon"></i>
+
+</button>
+
+                <!-- BOOK BUTTON -->
+
+              <a href="booking.html" class="book-btn">
+    <i class="fa-solid fa-ticket me-2"></i>
+    Book Event
+</a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<section id="hero" class="hero-section">
+
+    <!-- BACKGROUND GLOW -->
+    <div class="hero-glow glow-left"></div>
+    <div class="hero-glow glow-right"></div>
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-100">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6">
+
+                <span class="hero-badge">
+                    ✍️ Premium Blog Experience
+                </span>
+
+                <h1 class="hero-title">
+                    Read The <span>Stories</span><br>
+                    Explore The <span>Ideas</span>
+                </h1>
+
+                <p class="hero-text">
+                    Discover trending articles, tech insights, lifestyle blogs, and creative stories written to inspire and inform your daily life.
+                </p>
+
+                <!-- BUTTONS -->
+                <div class="hero-buttons">
+
+                    <a href="#blogs" class="btn hero-btn primary-btn">
+                        Read Articles
+                        <i class="fa-solid fa-book-open ms-2"></i>
+                    </a>
+
+                    <a href="#latest" class="btn hero-btn secondary-btn">
+                        Latest Posts
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+
+                <!-- STATS -->
+                <div class="hero-stats">
+
+                    <div class="stat-box">
+                        <h3>300+</h3>
+                        <span>Articles</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>50K+</h3>
+                        <span>Readers</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>10+</h3>
+                        <span>Categories</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <div class="col-lg-6 text-center">
+
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d"
+                         class="img-fluid rounded-4">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="booking" class="booking-section">
+
+    <!-- GLOW -->
+    <div class="booking-glow glow-left"></div>
+    <div class="booking-glow glow-right"></div>
+
+    <div class="container position-relative">
+
+        <!-- TITLE -->
+       <div class="section-title title-with-image">
+
+    <!-- BACKGROUND IMAGE -->
+    <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d"
+         class="title-bg-img">
+
+    <!-- FLOATING SMALL IMAGE -->
+    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3"
+         class="floating-img img-left">
+
+    <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b"
+         class="floating-img img-right">
+
+    <span class="mini-title">Reserve Your Event</span>
+
+    <h2>Book Your <span>DJ Experience</span></h2>
+
+    <p>
+        Reserve premium DJs, live entertainment,
+        and unforgettable party experiences today.
+    </p>
+
+</div>
+
+
+        <div class="row align-items-center g-5">
+
+            <!-- LEFT -->
+            <div class="col-lg-5">
+
+                <div class="booking-info">
+
+                    <div class="info-badge">
+                        <i class="fa-solid fa-music"></i>
+                        Premium Event Booking
+                    </div>
+
+                    <h3>
+                        Make Every Celebration Extraordinary 🎉
+                    </h3>
+
+                    <p>
+                        Book wedding DJs, birthday entertainers,
+                        club nights, and luxury party experiences.
+                    </p>
+
+                    <div class="booking-features">
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <div>
+                                <h5>Professional DJs</h5>
+                                <span>Top-rated performers</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h5>Lighting Effects</h5>
+                                <span>LED & stage setup</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <h5>Instant Booking</h5>
+                                <span>Fast confirmation</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FORM -->
+            <div class="col-lg-7">
+
+                <div class="premium-booking-form">
+
+                    <div class="row g-4">
+
+                        <!-- INPUT -->
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" class="form-control" placeholder="Enter your name">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" class="form-control" placeholder="Enter email">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Event Date</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-calendar"></i>
+                                <input type="date" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Event Type</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-music"></i>
+                                <select class="form-select">
+                                    <option>Wedding</option>
+                                    <option>Birthday</option>
+                                    <option>Corporate</option>
+                                    <option>Club Party</option>
+                                    <option>Beach Event</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Guests</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-users"></i>
+                                <input type="number" class="form-control" placeholder="No. of guests">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Location</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <input type="text" class="form-control" placeholder="Event location">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Message</label>
+                            <div class="input-box textarea-box">
+                                <i class="fa-solid fa-comment"></i>
+                                <textarea rows="5" class="form-control"
+                                    placeholder="Tell us about your event..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-center">
+                            <button class="booking-btn">
+                                <i class="fa-solid fa-ticket"></i>
+                                Confirm Booking
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="combo" class="combo-section">
+
+    <div class="container">
+
+        <!-- TITLE -->
+        <div class="section-title text-center mb-5">
+            <span class="mini-title">Special Combo Offers</span>
+            <h2>DJ + <span>Food Packages</span></h2>
+            <p>Book complete event experience with music, lighting and delicious catering.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- COMBO 1 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="combo-card">
+
+                    <div class="combo-img">
+                        <img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5">
+                        <span class="combo-badge">Best Seller</span>
+                    </div>
+
+                    <div class="combo-content">
+
+                        <h4>Birthday Blast Combo</h4>
+
+                        <p>DJ + Cake + Snacks + Soft Drinks</p>
+
+                        <ul>
+                            <li>🎧 3 Hour DJ Set</li>
+                            <li>🍰 Custom Birthday Cake</li>
+                            <li>🍟 Finger Food Buffet</li>
+                            <li>🥤 Unlimited Drinks</li>
+                        </ul>
+
+                        <div class="combo-price">
+                            ₹14,999 <span>/event</span>
+                        </div>
+
+                        <button class="combo-btn">
+                            Book Combo
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COMBO 2 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="combo-card premium">
+
+                    <div class="combo-img">
+                        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba">
+                        <span class="combo-badge">Popular</span>
+                    </div>
+
+                    <div class="combo-content">
+
+                        <h4>Wedding Grand Combo</h4>
+
+                        <p>DJ + Dinner + Decoration + Lighting</p>
+
+                        <ul>
+                            <li>🎧 6 Hour DJ Performance</li>
+                            <li>🍽️ Luxury Buffet Dinner</li>
+                            <li>💡 LED Stage Lighting</li>
+                            <li>🌸 Floral Decoration</li>
+                        </ul>
+
+                        <div class="combo-price">
+                            ₹49,999 <span>/event</span>
+                        </div>
+
+                        <button class="combo-btn">
+                            Book Combo
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COMBO 3 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="combo-card">
+
+                    <div class="combo-img">
+                        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2">
+                        <span class="combo-badge">Luxury</span>
+                    </div>
+
+                    <div class="combo-content">
+
+                        <h4>Club Night Combo</h4>
+
+                        <p>DJ + Bar + Snacks + Laser Show</p>
+
+                        <ul>
+                            <li>🎧 Club DJ Experience</li>
+                            <li>🍹 Premium Bar Setup</li>
+                            <li>🔥 Laser Light Show</li>
+                            <li>🍕 Late Night Snacks</li>
+                        </ul>
+
+                        <div class="combo-price">
+                            ₹29,999 <span>/event</span>
+                        </div>
+
+                        <button class="combo-btn">
+                            Book Combo
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="why" class="why-section">
+
+    <div class="container position-relative">
+
+        <!-- SECTION TITLE -->
+        <div class="section-title text-center mb-5">
+            <span class="mini-title">Why Choose Us</span>
+            <h2>We Create <span>Unforgettable Events</span></h2>
+            <p>
+                Premium DJ experience with professional sound, lighting, and full event management.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- CARD 1 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="why-card">
+                    <i class="fa-solid fa-music"></i>
+                    <h4>Top DJs</h4>
+                    <p>Highly experienced DJs for weddings, clubs & festivals.</p>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="why-card">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <h4>Premium Sound</h4>
+                    <p>Crystal-clear sound systems with deep bass experience.</p>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="why-card">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h4>Lighting FX</h4>
+                    <p>LED, laser & smoke effects for a full concert vibe.</p>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="why-card">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h4>Easy Booking</h4>
+                    <p>Fast online booking with instant confirmation.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- PACKAGES SECTION -->
+    <section class="packages-section">
+
+        <div class="container">
+
+            <!-- TITLE -->
+            <div class="section-title">
+                <span class="mini-title">Pricing Plans</span>
+                <h2>Event <span>Packages</span></h2>
+                <p>Choose your perfect DJ entertainment package</p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- BASIC -->
+                <div class="col-md-4">
+                    <div class="premium-package-card">
+                        <div class="package-icon">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+
+                        <h4>Basic</h4>
+
+                        <div class="package-price">
+                            ₹9,999 <span>/event</span>
+                        </div>
+
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check"></i> 2 Hour DJ</li>
+                            <li><i class="fa-solid fa-check"></i> Sound Setup</li>
+                            <li><i class="fa-solid fa-check"></i> Lights</li>
+                        </ul>
+
+                        <button class="package-btn">Select Plan</button>
+                    </div>
+                </div>
+
+                <!-- PREMIUM -->
+                <div class="col-md-4">
+                    <div class="premium-package-card">
+                        <div class="popular-badge">Most Popular</div>
+
+                        <div class="package-icon">
+                            <i class="fa-solid fa-headphones"></i>
+                        </div>
+
+                        <h4>Premium</h4>
+
+                        <div class="package-price">
+                            ₹24,999 <span>/event</span>
+                        </div>
+
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check"></i> 5 Hour DJ</li>
+                            <li><i class="fa-solid fa-check"></i> LED Floor</li>
+                            <li><i class="fa-solid fa-check"></i> Smoke Effects</li>
+                        </ul>
+
+                        <button class="package-btn">Select Plan</button>
+                    </div>
+                </div>
+
+                <!-- LUXURY -->
+                <div class="col-md-4">
+                    <div class="premium-package-card">
+                        <div class="package-icon">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+
+                        <h4>Luxury</h4>
+
+                        <div class="package-price">
+                            ₹49,999 <span>/event</span>
+                        </div>
+
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check"></i> Celebrity DJ</li>
+                            <li><i class="fa-solid fa-check"></i> VIP Setup</li>
+                            <li><i class="fa-solid fa-check"></i> Full Stage</li>
+                        </ul>
+
+                        <button class="package-btn">Select Plan</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <script src="/assets/js/script.js"></script>
+
+
+</body>
+</html>
